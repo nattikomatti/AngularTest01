@@ -1,0 +1,42 @@
+<div class="list-container">
+
+  <div class="list-header">
+    <span>IT 04-1 &nbsp;|&nbsp; Person List</span>
+    <button class="btn-add" (click)="onAdd()">+ Add</button>
+  </div>
+
+  <div *ngIf="loadError()" class="load-error">{{ loadError() }}</div>
+
+  <div class="list-body">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Birth Day</th>
+          <th>Occupation</th>
+          <th>Sex</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of persons()">
+          <td>{{ p.id }}</td>
+          <td>{{ p.firstName }}</td>
+          <td>{{ p.lastName }}</td>
+          <td>{{ p.email }}</td>
+          <td>{{ p.phone }}</td>
+          <td>{{ p.birthDay | date:'dd/MM/yyyy' }}</td>
+          <td>{{ p.occupation }}</td>
+          <td>{{ p.sex }}</td>
+        </tr>
+        <tr *ngIf="persons().length === 0">
+          <td colspan="8" class="empty">No data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

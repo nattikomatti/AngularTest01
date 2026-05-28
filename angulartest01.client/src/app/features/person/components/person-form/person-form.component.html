@@ -1,0 +1,94 @@
+<div class="form-container">
+
+  <div class="form-header">
+    <span>IT 04-1</span>
+    <span class="error-badge" *ngIf="errorMessage">{{ errorMessage }}</span>
+  </div>
+
+  <div class="form-body">
+    <form [formGroup]="form">
+
+     
+      <div class="row">
+        <div class="col">
+          <label>First Name</label>
+          <input formControlName="firstName" type="text" />
+          <span class="error" *ngIf="isInvalid('firstName')">Please provide First Name</span>
+        </div>
+        <div class="col">
+          <label>Last Name</label>
+          <input formControlName="lastName" type="text" />
+          <span class="error" *ngIf="isInvalid('lastName')">Please provide Last Name</span>
+        </div>
+      </div>
+
+     
+      <div class="row">
+        <div class="col">
+          <label>Email</label>
+          <input formControlName="email" type="text" />
+          <span class="error" *ngIf="isInvalid('email')">Please provide a valid Email</span>
+        </div>
+        <div class="col">
+          <label>Phone</label>
+          <input formControlName="phone" type="text" placeholder="0XXXXXXXXX" />
+          <span class="error" *ngIf="isInvalid('phone')">Please provide a valid Phone</span>
+        </div>
+      </div>
+
+     
+      <div class="row">
+        <div class="col">
+          <label>Profile</label>
+          <div class="file-input">
+            <input type="text" [value]="profileFileName" readonly />
+            <button type="button" (click)="fileInputEl.click()">Browse</button>
+            <input #fileInputEl type="file" accept="image/*" (change)="onFileChange($event)" style="display:none" />
+          </div>
+          <span class="error" *ngIf="isInvalid('profile')">Please selected any profile</span>
+        </div>
+        <div class="col">
+          <label>Birth Day</label>
+          <input formControlName="birthDay" type="date" />
+          <span class="error" *ngIf="isInvalid('birthDay')">Please provide a valid Birth Day</span>
+        </div>
+      </div>
+
+      <!-- Occupation -->
+      <div class="row">
+        <div class="col full">
+          <label>Occupation</label>
+          <select formControlName="occupation">
+            <option value="">-- Select Occupation --</option>
+            <option *ngFor="let occ of occupations" [value]="occ">{{ occ }}</option>
+          </select>
+          <span class="error" *ngIf="isInvalid('occupation')">Please selected any Occupation</span>
+        </div>
+      </div>
+
+      
+      <div class="row">
+        <div class="col full">
+          <label>Sex</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" formControlName="sex" value="Male" /> Male
+            </label>
+            <label class="radio-label">
+              <input type="radio" formControlName="sex" value="Female" /> Female
+            </label>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="button-row">
+        <button type="button" class="btn-back" (click)="onBack()">&#8592; Back</button>
+        <button type="button" class="btn-save" (click)="onSave()">Save</button>
+        <button type="button" class="btn-clear" (click)="onClear()">Clear</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

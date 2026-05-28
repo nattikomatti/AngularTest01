@@ -1,0 +1,6 @@
+@AngularTest01.Server_HostAddress = http://localhost:5049
+
+GET {{AngularTest01.Server_HostAddress}}/api/person
+Accept: application/json
+
+###
